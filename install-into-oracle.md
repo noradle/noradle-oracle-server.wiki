@@ -39,9 +39,20 @@ cd noradle-oracle-server && sqlplus "sys/password@targetdb as sysdba" @install
 install from http works also, it's much simpler
 
 ```
-sqlplus "/ as sysdba" @http://static.noradle.com/repo/noradle/oracle/install.sql
+sqlplus "/ as sysdba" @https://raw.githubusercontent.com/noradle/noradle-oracle-server/master/install.sql
 ```
 
 Note: noradle core objects will be installed into schema named 'PSP' by default.  
 **PSP** is abbreviation for "PL/SQL Server Page", just like PHP, JSP does.  
 "psp user" stand for noradle core schema name in noradle document.
+
+example installation testing on oracle12c
+------------------------------------------
+
+```sql
+-- login to root cdb
+create pluggable database instpsp admin user instpsp identified by instpsp roles =(dba) default tablespace users;
+sqlplus "sys/passwd@//host:port/instpsp.noradle.com as sysdba"
+alter database open;
+```
+
