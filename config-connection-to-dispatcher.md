@@ -2,7 +2,6 @@
 grant ACL access right to the target dispatchers
 -------------------------------------------------
 
-* noradle-oracle-server 自动添加删除网络连接授权
 * call dbms_network_acl_admin [11.2][dbms_network_acl_admin 11.2] [12.1][dbms_network_acl_admin 12.1] in trigger of server_control_t to implement it
 * check [DBA_NETWORK_ACLS 11.2][] and [DBA_NETWORK_ACL_PRIVILEGES 11.2][] to ensure you have the right to connect to noradle-dispatcher
 
@@ -24,6 +23,13 @@ ACL                    ACLID             PRINCIPAL  PRIVILEGE  IS_GRANT  INVERT 
 /sys/acls/noradle.xml  000000008000273A  PSP1       connect    true      false   SYS
 ```
 
+grant network ACL right
+------------------------
+
+By default, install noradle-oracle-server sql install script will set PSP db user access right to any address,
+but if it's too open for security, you can grant PSP db user access right to just the listening addresses of the noradle-dispatchers the db want to connect to, as configured in table "server_control_t".
+
+* noradle-oracle-server 自动添加删除网络连接授权
 
   [dbms_network_acl_admin 11.2]: https://docs.oracle.com/cd/E11882_01/appdev.112/e40758/d_networkacl_adm.htm#ARPLS148
   [dbms_network_acl_admin 12.1]: https://docs.oracle.com/database/121/ARPLS/d_networkacl_adm.htm#ARPLS148
