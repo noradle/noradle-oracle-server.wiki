@@ -28,8 +28,10 @@ grant network ACL right
 
 By default, install noradle-oracle-server sql install script will set PSP db user access right to any address,
 but if it's too open for security, you can grant PSP db user access right to just the listening addresses of the noradle-dispatchers the db want to connect to, as configured in table [server_control_t][].
+I just consider that noradle-oracle-server will do it automatically, as the following 2 methods
 
-* noradle-oracle-server 自动添加删除网络连接授权
+* as DML of [server_control_t][], a trigger will grant/revoke access right to the target address of the record
+* as a server process started, [framework.listen][] will grant access right when ACL error is captured
 
   [dbms_network_acl_admin 11.2]: https://docs.oracle.com/cd/E11882_01/appdev.112/e40758/d_networkacl_adm.htm#ARPLS148
   [dbms_network_acl_admin 12.1]: https://docs.oracle.com/database/121/ARPLS/d_networkacl_adm.htm#ARPLS148
