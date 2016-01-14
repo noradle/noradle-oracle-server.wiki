@@ -1,3 +1,15 @@
+## install the package to local machine
+
+`npm -g install noradle-oracle-server`
+
+or
+
+`npm -g install git+https://github.com/noradle/noradle-oracle-server.git`
+
+noradle-oracle-server have no code to run in OS, 
+no other package will rely on it to run,
+so npm install globally is ok.
+
 ## Install NORADLE engine schema objects
 
   Change working directory into this project directory,
