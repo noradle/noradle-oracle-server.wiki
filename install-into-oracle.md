@@ -49,10 +49,20 @@ Note: noradle core objects will be installed into schema named 'PSP' by default.
 example installation testing on oracle12c
 ------------------------------------------
 
+create a new pluggable database for noradle installation testing.
+
 ```sql
 -- login to root cdb
-create pluggable database instpsp admin user instpsp identified by instpsp roles =(dba) default tablespace users;
+create pluggable database instpsp 
+admin user instpsp identified by instpsp 
+roles =(dba) 
+default tablespace users;
+
 sqlplus "sys/passwd@//host:port/instpsp.noradle.com as sysdba"
+
 alter database open;
 ```
 
+sqlplus "instpsp/instpsp@//qhtdb1:61521/instpsp.noradle.com" @https://raw.githubusercontent.com/noradle/noradle-oracle-server/master/install.sql
+
+by now, sqlplus doesn't support run script file from https, only http is supported
