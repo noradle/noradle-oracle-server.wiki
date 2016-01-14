@@ -21,3 +21,14 @@ SCGI 的格式非常适用于 oracle 读取
 * nginx 配置路由策略，不同的访问地址映射到不同的 noradle-dispatcher 从而访问不同的 oracle instance
 * nginx 可以添加变量，让 pl/sql servlet 可以获得更多需要的环境信息
 
+oracle 分析请求中的麻烦
+-----------------------
+* 确认 header 结束
+* header 条目切分
+* header name-value 切分
+* 重复 header 只留一条
+* form submit ( query string) 解析
+* JSON data 解析
+* post body
+* 上传文件，multipart 分割处理
+
