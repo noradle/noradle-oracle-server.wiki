@@ -38,9 +38,11 @@ cd noradle-oracle-server && sqlplus "sys/password@targetdb as sysdba" @install
 
 install from http works also, it's much simpler
 
+for example
 ```
 sqlplus "/ as sysdba" @https://raw.githubusercontent.com/noradle/noradle-oracle-server/master/install.sql
 ```
+but by now, sqlplus doesn't support run script file from https, only http is supported
 
 Note: noradle core objects will be installed into schema named 'PSP' by default.  
 **PSP** is abbreviation for "PL/SQL Server Page", just like PHP, JSP does.  
@@ -63,6 +65,9 @@ sqlplus "sys/passwd@//host:port/instpsp.noradle.com as sysdba"
 alter database open;
 ```
 
+```
 sqlplus "instpsp/instpsp@//qhtdb1:61521/instpsp.noradle.com" @https://raw.githubusercontent.com/noradle/noradle-oracle-server/master/install.sql
 
-by now, sqlplus doesn't support run script file from https, only http is supported
+sqlplus "sys/psp7@//qhtdb1:61521/instpsp.noradle.com as sysdba" @install.sql
+```
+
