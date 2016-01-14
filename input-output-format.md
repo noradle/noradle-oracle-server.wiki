@@ -32,3 +32,10 @@ oracle 分析请求中的麻烦
 * post body
 * 上传文件，multipart 分割处理
 
+node.js 除转发frame外可能需要做的处理
+-----------------------------------
+* 从请求中找出 cookie id 值，根据他做 RAC/DG instance 路由，可以考虑在 nginx 上做路由
+* 根据 method 和 prog 类型，判断是否是只读请求，做 DG(primary/standby) 路由，浏览器应用可以通过js确保连接中非只读的改成显然用户确认然后再用post方式提交
+* 根据会话 cookie 值，添加会话信息到请求中。当然完全可以通过会话表实现，只是不能跨DB，通过 signed cookie 或 oauth 也能解决
+
+可以看出，如果 dispatcher 一旦拆包，就需要理解和解析各种协议格式，变得复杂，负载加重。
