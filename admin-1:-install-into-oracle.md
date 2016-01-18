@@ -19,8 +19,7 @@ then execute install.sql script file. Example like this:
 ```
 cd `npm -g root`
 cd noradle-oracle-server
-sqlplus "sys/password@targetdb as sysdba"
-start install
+sqlplus "sys/password@targetdb as sysdba" @install.sql
 ```
 
 Or if you are on the db server, simply run this.
