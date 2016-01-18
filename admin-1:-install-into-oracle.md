@@ -58,7 +58,7 @@ create a new pluggable database for noradle installation testing.
 create pluggable database instpsp 
 admin user instpsp identified by instpsp 
 roles =(dba) 
-default tablespace users;
+default tablespace sysaux;
 
 sqlplus "sys/passwd@//host:port/instpsp.noradle.com as sysdba"
 
