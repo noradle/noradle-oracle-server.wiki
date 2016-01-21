@@ -18,12 +18,19 @@ directly from request
 session name-pairs
 ------------------
 
-before send to noradle-dispatcher real request info,
+Before send to noradle-dispatcher real request info,
 any protocol should sent dispatcher a pre-head info,
 include session key,
 so dispatcher can get session info by the session key,
 and append session name-value pairs to oracle.
 
-move session fetch/set from noradle-http to noradle-dispatcher,
+Move session fetch/set from noradle-http to noradle-dispatcher,
 then noradle-dispatcher can use internal in-process session cache,
 or just Redis.
+
+Or use signed cookie, not use session cookie,
+all name-value pairs in session are signed with a secret,
+all cookie value that have a secret will checked.
+
+If browser session id is provided, noradle can save the last access time in dispatcher,
+and send it to oracle.
