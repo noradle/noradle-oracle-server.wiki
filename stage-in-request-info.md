@@ -32,5 +32,10 @@ Or use signed cookie, not use session cookie,
 all name-value pairs in session are signed with a secret,
 all cookie value that have a secret will checked.
 
+* hash(BSID+Secret) -> crypto key
+* encrypt(userid, crypto-key) ->  encrypted userid for cookie value
+
+no one can known the user id in the middle, no server-side session is required.
+
 If browser session id is provided, noradle can save the last access time in dispatcher,
 and send it to oracle.
