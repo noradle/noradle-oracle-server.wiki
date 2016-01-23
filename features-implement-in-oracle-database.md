@@ -1,6 +1,10 @@
 list
 -------
 * http request meta data parsing
+  - query string
+  - cookie (signed, encrypted)
+  - json
+  - path and routing
 * cache
 * session data in cookie
 * gzip
