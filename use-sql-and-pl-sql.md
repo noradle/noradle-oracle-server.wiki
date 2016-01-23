@@ -18,12 +18,3 @@ refs
 * PL/SQL 是 SQL 的最佳粘合剂、是业务逻辑处理的流程控制器
 * 通用语言是从OS层面开发发展出来的，在开发信息系统(数据库应用)方面应该让位于数据处理的专用DSL
 * 应该赋予 PL/SQL 除了粘合SQL进行输出处理之外的更多的功能，确立核心地位，而不是仅仅作为普通第三代语言下软件的资源
-
-
-IDE
---------
-* [oracle instant client](https://docs.oracle.com/cd/E11882_01/install.112/e38228/inst_task.htm#BABBBHJH) (on all os)
-* [oracle SQL Developer]()(java based, on all os)
-* [java8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) (required by SQL Developer)
-* [PL/SQL Developer](http://www.allroundautomations.com/plsqldev.html) [doc](http://docs.oracle.com/cloud/latest/db121/RPTUG/toc.htm) (windows only)
-* [TOAD](http://www.toadworld.com/products/toad-for-oracle/)  (windows only)
