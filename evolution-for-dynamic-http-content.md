@@ -52,3 +52,13 @@ CGI  ------------->   FCGI|LangContainers   ----------->  StoredProcedure
 #### 两层架构在部署升级客户端的问题
 
 目前的客户端已经进化到 browser-based application，客户端侧代码动态从 web server 上下载执行，没有纯客户端部署升级问题。
+
+### 所谓的三层架构
+
+当初引入如 TUXEDO 这场的中间件，主要就是为了降低 oracle 服务进程数。
+这和 oracle shared server through dispatcher 架构设计原理一样。
+但是引入了 TUXEDO 后，开发模型都改变了，而使用 dispatcher 架构开发模式完全和直接数据库一样。
+TUXEDO 似乎起作用的地方只有如下：
+
+* 限制能访问到的后端数据库服务进程数，其实 dispatcher 也一样，同一个 service 下通过 resource manager 控制最大服务进程数
+* 缓存得不到处理资源的请求数据，等待资源具备再执行，这个和上面以一样，oracle 本身就可以控制
